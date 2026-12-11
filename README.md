@@ -57,7 +57,7 @@ runtime\python.exe build.py --iscc "D:\Inno Setup 7\ISCC.exe"
 Для сборки с адресом GitHub:
 
 ```
-runtime\python.exe build.py --repo OWNER/QuadraticEquation
+runtime\python.exe build.py --repo alisaparsina40-oss/QuadraticEquation
 ```
 
 Без `--repo` установщик ищет учебную папку `feed` рядом с собой. С `--repo`
@@ -79,23 +79,30 @@ runtime\python.exe build.py --repo OWNER/QuadraticEquation
 
 ## Публикация на GitHub
 
-1. Создайте публичный репозиторий, например `OWNER/QuadraticEquation`.
-2. Соберите комплект с его адресом:
+Проект уже опубликован: <https://github.com/alisaparsina40-oss/QuadraticEquation>
+
+* релиз `v1.0.0` — установщик `QuadraticEquation_1.0.0_Setup.exe`;
+* релиз `v1.1.0` (Latest) — четыре файла обновления из `output\feed`.
+
+Установщик 1.0.0 проверяет обновления по адресу
+`https://github.com/alisaparsina40-oss/QuadraticEquation/releases/latest/download/`.
+
+Чтобы выпустить следующую версию:
+
+1. Соберите комплект:
 
    ```
-   runtime\python.exe build.py --repo OWNER/QuadraticEquation
+   runtime\python.exe build.py --repo alisaparsina40-oss/QuadraticEquation
    ```
 
-3. Создайте релиз с тегом `v1.1.0` и прикрепите четыре файла из
-   `output\feed` **с исходными именами**:
+2. Создайте релиз с новым тегом, например `v1.2.0`, и прикрепите четыре
+   файла из `output\feed` **с исходными именами**:
    * `channel.txt`
    * `channel.txt.issig`
    * `QuadraticEquation_Update.exe`
    * `QuadraticEquation_Update.exe.issig`
-4. Опубликуйте релиз как стабильный (Latest).
-5. Установщик `QuadraticEquation_1.0.0_Setup.exe` можно прикрепить к релизу
-   `v1.0.0` или раздавать отдельно. Для проверки обновлений ему нужен
-   `--repo` при сборке и опубликованный последний релиз с четырьмя файлами.
+3. Опубликуйте релиз как стабильный (Latest). Прежние установщики увидят
+   новый `channel.txt` и предложат обновление.
 
 Для следующего выпуска (например, 1.2.0):
 
